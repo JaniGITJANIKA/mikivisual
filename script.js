@@ -364,3 +364,118 @@ setInterval(function () {
         document.body.innerHTML = "<h1 style='text-align:center; margin-top:50px;'>A fejlesztői eszközök használata nem engedélyezett.</h1>";
     }
 }, 1000);
+
+//nincsen képernyőkép 
+(function () {
+    const WATERMARK_TEXT = 'mikivisual.hu';
+    let overlay = null;
+
+    function createOverlay() {
+        const el = document.createElement('div');
+        el.id = 'capture-watermark-overlay';
+        el.style.cssText = [
+            'position: fixed',
+            'inset: 0',
+            'z-index: 2147483647',
+            'background: #ffffff',
+            'display: none',
+            'overflow: hidden',
+            'pointer-events: none',
+            'user-select: none'
+        ].join(';');
+
+        const label = document.createElement('div');
+        label.id = 'capture-watermark-label';
+        label.textContent = WATERMARK_TEXT;
+        label.style.cssText = [
+            'position: absolute',
+            'color: #111111',
+            'font-family: system-ui, -apple-system, sans-serif',
+            'font-weight: 800',
+            'line-height: 1',
+            'white-space: nowrap',
+            'transform-origin: center center'
+        ].join(';');
+
+        el.appendChild(label);
+        document.body.appendChild(el);
+        return { el, label };
+    }
+
+    function randomBetween(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    function placeRandomlyNoClip() {
+        if (!overlay) overlay = createOverlay();
+        const { el, label } = overlay;
+
+        el.style.display = 'block';
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const angleDeg = randomBetween(-60, 60);
+        const angleRad = (angleDeg * Math.PI) / 180;
+
+        // Mérővászon a szöveg arányához
+        const measureCtx = document.createElement('canvas').getContext('2d');
+        const baseSize = 100;
+        measureCtx.font = `800 ${baseSize}px system-ui, -apple-system, sans-serif`;
+        const textWidth = measureCtx.measureText(WATERMARK_TEXT).width;
+        const textHeight = baseSize;
+
+        // Forgatott befoglaló doboz (AABB) mérete egységnyi skálán
+        const cos = Math.abs(Math.cos(angleRad));
+        const sin = Math.abs(Math.sin(angleRad));
+        const boxW = textWidth * cos + textHeight * sin;
+        const boxH = textWidth * sin + textHeight * cos;
+
+        // Legnagyobb skála, ami még belefér a képernyőbe (kis margóval)
+        const safeW = vw * 0.92;
+        const safeH = vh * 0.92;
+        const scale = Math.max(0.1, Math.min(safeW / boxW, safeH / boxH));
+
+        const finalFontSize = baseSize * scale;
+        const finalBoxW = boxW * scale;
+        const finalBoxH = boxH * scale;
+
+        // Véletlen középpont úgy, hogy a forgatott doboz ne lógjon ki
+        const minX = finalBoxW / 2 + vw * 0.04;
+        const maxX = Math.max(minX, vw - finalBoxW / 2 - vw * 0.04);
+        const minY = finalBoxH / 2 + vh * 0.04;
+        const maxY = Math.max(minY, vh - finalBoxH / 2 - vh * 0.04);
+
+        const cx = randomBetween(minX, maxX);
+        const cy = randomBetween(minY, maxY);
+
+        label.style.fontSize = `${finalFontSize}px`;
+        label.style.left = `${cx}px`;
+        label.style.top = `${cy}px`;
+        label.style.transform = `translate(-50%, -50%) rotate(${angleDeg.toFixed(2)}deg)`;
+    }
+
+    function showOverlay() {
+        placeRandomlyNoClip();
+    }
+
+    function hideOverlay() {
+        if (overlay) {
+            overlay.el.style.display = 'none';
+        }
+    }
+
+    // Fókuszvesztés / ablakváltás (közelítés a képernyőmentő menükhöz)
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) showOverlay();
+        else hideOverlay();
+    });
+
+    window.addEventListener('blur', showOverlay);
+    window.addEventListener('focus', hideOverlay);
+
+    // Kézi teszteléshez a konzolból: window.triggerWatermarkTest()
+    window.triggerWatermarkTest = () => {
+        showOverlay();
+        setTimeout(hideOverlay, 2500);
+    };
+})();

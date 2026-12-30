@@ -14,22 +14,25 @@
 
 // AUTÓK — images/autok/
 const AUTOK = [
-  ["porsche-dunapart.jpg", "Fekete-fehér fotó: Porsche és elegáns nő a budapesti Duna-parton", 1107, 842],
-  ["02-fekete-bmw-rs-event.jpg", "Fekete BMW RS-Event", 2172, 1448],
-  ["03-piros-lexus-work-elolrol.jpg", "Piros Lexus WORK elölről", 2172, 1448],
-  ["04-porsche-carrera-s-muszerfal-kozeli.jpg", "Porsche Carrera S műszerfal, közeli", 2048, 1536],
-  ["05-feher-porsche-carrera-rsr-oldalrol-s.jpg", "Fehér Porsche Carrera RSR oldalról, sötét csarnokban", 2171, 1447],
-  ["06-feher-porsche-carrera-rsr-oldalrol-k.jpg", "Fehér Porsche Carrera RSR oldalról, kiállításon, INDECENT emelvényen, csillárfények tükröződésével", 2171, 1447],
-  ["07-narancs-klasszikus-porsche-belso.jpg", "Narancs klasszikus Porsche belső", 2172, 1448],
   ["08-bmw-kormany-piros-m2-gombbal-karbon.jpg", "BMW kormány piros M2 gombbal, karbon részlettel", 1993, 1577],
-  ["09-feher-vw-golf-rr480-kek-felnikkel-ki.jpg", "Fehér VW Golf RR480 kék felnikkel, kiállításon", 2172, 1448],
-  ["10-ferrari-kerek-fekete-felnivel-piros.jpg", "Ferrari kerék fekete felnivel, piros féknyereggel, Michelin gumival, előtérben fehér GT-R lámpa", 2172, 1448],
-  ["11-piros-toyota-gt86-lila-rozsaszin-fus.jpg", "Piros Toyota GT86 lila-rózsaszín füstben, japán rendszám 19-19", 2172, 1448],
-  ["12-rolls-royce-spirit-of-ecstasy-kozeli.jpg", "Rolls-Royce Spirit of Ecstasy közeli, króm hűtőrács, tükröződő emberek", 2172, 1448],
-  ["13-piros-ferrari-f40-elso-kerek-kozeli.jpg", "Piros Ferrari F40, első kerék közeli, sárga Ferrari embléma", 2172, 1448],
-  ["14-bbs-felni-kozeli-ezust-halos-felni-k.jpg", "BBS felni közeli, ezüst hálós felni, króm perem", 1858, 1692],
-  ["15-fekete-porsche-hatulrol-sarga-feknye.jpg", "Fekete Porsche hátulról, sárga féknyereg, szárny, kiállítás, emberek", 2172, 1448],
+  ["lamborghini-sarga.webp", "Sárga Lamborghini Superleggera sötét kiállítótérben", 1536, 1024],
+  ["03-piros-lexus-work-elolrol.jpg", "Piros Lexus WORK elölről", 2172, 1448],
+  ["recaro-ules-narancs-reszlet.webp", "Narancsszínű RECARO ülésrészlet kontrasztos fényben", 1536, 1024],
+  ["06-feher-porsche-carrera-rsr-oldalrol-k.jpg", "Fehér Porsche Carrera RSR oldalról, kiállításon, INDECENT emelvényen, csillárfények tükröződésével", 2171, 1447],
+  ["taxi-marseille.webp", "Marseille TAXI tetőtábla színes lámpákkal", 1536, 1162],
   ["porsche-alkonyat.jpg", "Szürke Porsche, alkonyat, őszi háttér, fényszórók", 2172, 1448],
+  ["bmw-kek-tukrozodesben.webp", "Klasszikus BMW kék üvegtükröződésben", 1536, 1024],
+  ["02-fekete-bmw-rs-event.jpg", "Fekete BMW RS-Event", 2172, 1448],
+  ["klasszikus-muszerfal.webp", "Klasszikus analóg műszerfal narancssárga mutatókkal", 1536, 1024],
+  ["racepoint-piros-autok.webp", "Piros sportautók sora egy RacePoint autós kiállításon", 1151, 1536],
+  ["10-ferrari-kerek-fekete-felnivel-piros.jpg", "Ferrari kerék fekete felnivel, piros féknyereggel, Michelin gumival, előtérben fehér GT-R lámpa", 2172, 1448],
+  ["porsche-muszerfali-ora.webp", "Piros részletekkel megvilágított műszerfali óra", 1536, 1024],
+  ["07-narancs-klasszikus-porsche-belso.jpg", "Narancs klasszikus Porsche belső", 2172, 1448],
+  ["09-feher-vw-golf-rr480-kek-felnikkel-ki.jpg", "Fehér VW Golf RR480 kék felnikkel, kiállításon", 2172, 1448],
+  ["12-rolls-royce-spirit-of-ecstasy-kozeli.jpg", "Rolls-Royce Spirit of Ecstasy közeli, króm hűtőrács, tükröződő emberek", 2172, 1448],
+  ["05-feher-porsche-carrera-rsr-oldalrol-s.jpg", "Fehér Porsche Carrera RSR oldalról, sötét csarnokban", 2171, 1447],
+  ["04-porsche-carrera-s-muszerfal-kozeli.jpg", "Porsche Carrera S műszerfal, közeli", 2048, 1536],
+  ["13-piros-ferrari-f40-elso-kerek-kozeli.jpg", "Piros Ferrari F40, első kerék közeli, sárga Ferrari embléma", 2172, 1448],
 ];
 
 // MOTORSPORT — images/drift/
@@ -52,6 +55,7 @@ const FASHION = [
   ["05-lany-csikos-ingben-napszemuvegben-ke.jpg", "Lány csíkos ingben, napszemüvegben, kezét az állához támasztja — fekete-fehér portré", 1179, 1563],
   ["06-szoke-lany-portre-aranyfenyben-profi.jpg", "Szőke lány portré aranyfényben, profilból, fenyőágak előtt", 1179, 1558],
   ["07-lany-fekete-ruhaban-magassarkuban-sz.jpg", "Lány fekete ruhában, magassarkúban, szürke Porsche motorházánál, őszi Budapest", 1179, 853],
+  ["porsche-dunapart.jpg", "Fekete-fehér fotó: Porsche és elegáns nő a budapesti Duna-parton", 1107, 842],
   ["08-lany-feher-nyaku-topban-kek-tenger-h.jpg", "Lány fehér nyakú topban, kék tenger háttér, kéz a hajában", 1465, 2145],
   ["09-lany-napszemuvegben-kezek-az-arcan-n.jpg", "Lány napszemüvegben, kezek az arcán, napsütésben", 1458, 2156],
   ["10-lany-szurke-crop-puloverben-es-feket.jpg", "Lány szürke crop pulóverben és fekete nadrágban, kezei a nadrágján, szürke háttér előtt", 1448, 2172],
@@ -65,6 +69,9 @@ const FASHION = [
   ["18-lany-feher-topban-telefonnal-a-kezeb.jpg", "Lány fehér topban, telefonnal a kezében, napsütésben, rózsaszín épület előtt", 1536, 2048],
   ["19-lany-fekete-csipkes-ruhaban-porsche.jpg", "Lány fekete csipkés ruhában, Porsche ülésében, arany napfény, kéz a kormányon", 1179, 1548],
   ["DSC02422.jpg", "Nő barna kabátban, fekete felsőben, városi kőfal előtt — fashion portré", 1616, 1080],
+  ["naplemente-zebra.jpeg", "Nő barna kabátban, naplementében, budapesti zebrán", 1280, 1920],
+  ["barna-kabat-varosi-editorial.jpeg", "Nő barna kabátban és fekete csizmában, zebra és klasszikus épület előtt", 1179, 1834],
+  ["budapesti-portre.jpeg", "Barna hajú nő portréja, budapesti kupola elmosódott hátterével", 1080, 1616],
 ];
 
 // KONCERTEK — images/koncert/

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="MIKI VISUAL SZERKESZTÉS — Eredeti és szerkesztett fotók interaktív összehasonlítása.">
+  <title>Szerkesztés — MIKI VISUAL</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="kinetic.css">
+  <link rel="stylesheet" href="szerkesztes.css">
+  <script src="szerkesztes-kepek.js" defer></script>
+  <script src="szerkesztes.js" defer></script>
+  <script src="kinetic.js" defer></script>
+</head>
+<body class="szerkesztes-page">
+  <a class="skip-link" href="#szerkesztes-main">Ugrás az összehasonlításhoz</a>
+  <header class="header" id="header">
+    <a class="wordmark kinetic-wordmark" href="index.html#top" aria-label="MIKI VISUAL — főoldal"><span class="kinetic-letters" aria-hidden="true"><span class="kinetic-cell"><span class="kinetic-glyph">M</span></span><span class="kinetic-cell"><span class="kinetic-glyph">I</span></span><span class="kinetic-cell"><span class="kinetic-glyph">K</span></span><span class="kinetic-cell"><span class="kinetic-glyph">I</span></span><span class="kinetic-cell kinetic-dot"><span class="kinetic-glyph">.</span></span><span class="kinetic-cell"><span class="kinetic-glyph">V</span></span><span class="kinetic-cell"><span class="kinetic-glyph">I</span></span><span class="kinetic-cell"><span class="kinetic-glyph">S</span></span><span class="kinetic-cell"><span class="kinetic-glyph">U</span></span><span class="kinetic-cell"><span class="kinetic-glyph">A</span></span><span class="kinetic-cell"><span class="kinetic-glyph">L</span></span></span></a>
+    <nav id="main-nav" class="main-nav" aria-label="Fő navigáció">
+      <a href="index.html#munkak">Munkák</a>
+      <a href="index.html#rolam">Rólam</a>
+      <a href="index.html#szolgaltatasok">Szolgáltatások</a>
+      <a class="szerkesztes-nav active" href="szerkesztes.html" aria-current="page">Szerkesztés</a>
+      <a class="mobile-contact" href="index.html#kapcsolat">Kapcsolat</a>
+    </nav>
+    <div class="header-actions">
+        <a class="header-contact" href="index.html#kapcsolat">Kapcsolat<span class="contact-dot"></span></a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Váltás világos módra" title="Váltás világos módra">
+          <span class="theme-symbol" aria-hidden="true"><span class="theme-sun">☀</span><span class="theme-moon">☾</span></span>
+          <span class="theme-text">Világos</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menü <span aria-hidden="true"></span></button>
+    </div>
+    <div class="menu-scrim" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+  <main id="szerkesztes-main" class="section-wrap szerkesztes-main">
+    <div class="szerkesztes-intro">
+      <div>
+        <a href="index.html" class="szerkesztes-back">← Főoldal</a>
+        <h1>SZERKESZTÉS<span>.</span></h1>
+      </div>
+      <div class="szerkesztes-intro-copy">
+        <h2>Az exponálás csak a <em>kezdet.</em></h2>
+        <p>Húzd el a választóvonalat, és nézd meg, hogyan változik meg egy fotó hangulata az utómunka során.</p>
+      </div>
+    </div>
+
+    <section class="szerkesztes-workspace" aria-label="Fotók összehasonlítása">
+      <aside class="szerkesztes-library" aria-label="Választható fotók">
+        <div class="szerkesztes-library-title"><h2>Fotók</h2><span id="pair-total"></span></div>
+        <div class="szerkesztes-pair-list" id="pair-list"></div>
+        <noscript>A fotópárok közötti váltáshoz engedélyezd a JavaScriptet.</noscript>
+      </aside>
+
+      <div class="szerkesztes-panel">
+        <div class="compare-toolbar">
+          <div class="compare-heading">
+            <span class="compare-category" id="pair-category">Portré</span>
+            <h2 id="pair-title">Aranyfényű portré</h2>
+          </div>
+          <div class="compare-modes" role="group" aria-label="Összehasonlítás módja">
+            <button type="button" data-mode="slider" aria-pressed="true">Csúszka</button>
+            <button type="button" data-mode="side" aria-pressed="false">Egymás mellett</button>
+          </div>
+        </div>
+
+        <div class="compare-canvas">
+          <div id="compare-stage" class="compare-stage" style="--ratio:0.7567;--split:50%">
+            <img id="after-photo" class="compare-after" src="images/szerkesztes/portrait-after.jpeg" alt="Szerkesztett aranyfényű portré" draggable="false">
+            <div class="compare-before-layer">
+              <img id="before-photo" class="compare-before" src="images/szerkesztes/portrait-before.webp" alt="Eredeti portré" draggable="false">
+            </div>
+            <span class="compare-label compare-label-before">Eredeti</span>
+            <span class="compare-label compare-label-after">Szerkesztett</span>
+            <div class="compare-divider" aria-hidden="true"><span class="compare-grip">‹&nbsp;›</span></div>
+          </div>
+          <div class="compare-side" id="compare-side" hidden>
+            <figure><img id="side-before" alt="Eredeti fotó"><figcaption>Eredeti</figcaption></figure>
+            <figure><img id="side-after" alt="Szerkesztett fotó"><figcaption>Szerkesztett</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="compare-controls" id="compare-controls">
+          <label class="sr-only" for="compare-range">Az eredeti kép látható aránya</label>
+          <input type="range" id="compare-range" min="0" max="100" step="1" value="50" aria-valuetext="50% eredeti, 50% szerkesztett">
+          <div class="compare-presets" role="group" aria-label="Gyors összehasonlítás">
+            <button type="button" data-split="100">Eredeti</button>
+            <button type="button" data-split="50" aria-pressed="true">50–50</button>
+            <button type="button" data-split="0">Szerkesztett</button>
+          </div>
+        </div>
+        <div class="compare-footer">
+          <div><p id="pair-description" aria-live="polite">Meleg, aranyló fények és mélyebb árnyékok.</p><p class="compare-note" id="compare-note">A csúszkás nézetben a képkivágások illesztve vannak.</p></div>
+          <div class="pair-navigation" aria-label="Fotók lapozása">
+            <button type="button" id="pair-prev" aria-label="Előző fotópár">←</button>
+            <span id="pair-counter" aria-live="polite">1 / 9</span>
+            <button type="button" id="pair-next" aria-label="Következő fotópár">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <a class="wordmark" href="index.html#top">MIKI<span>.</span>VISUAL</a>
+    <div class="footer-info">
+      <p>© 2026 MIKI VISUAL · Budapest</p>
+      <p class="image-rights">Az oldalon található képek felhasználása, másolása és terjesztése előzetes engedély nélkül tilos.</p>
+    </div>
+    <a class="back-top" href="index.html#munkak">Tovább a portfólióhoz</a>
+  </footer>
+</body>
+</html>

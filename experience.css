@@ -1,0 +1,321 @@
+/* MIKI VISUAL — Experience
+   Világos/sötét téma és finom mozgások. Az alapelrendezés a style.css-ben van. */
+
+/* 1. Színpaletták: csak ezeket a változókat kell átírni a színekhez. */
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --surface: #f5f4f0;
+  --surface-alt: #ebe8e0;
+  --foreground: #181817;
+  --secondary: #605d57;
+  --separator: #d3cfc6;
+  --gold: #85623b;
+  --field-bg: #f8f6f1;
+  --field-line: #b7b0a4;
+  --header-surface: #f5f4f0;
+  --cta-bg: #181817;
+  --cta-text: #f5f4f0;
+  --cta-hover: #805e35;
+  --racepoint-red: #963d30;
+  --form-success: #356139;
+  --form-error: #a73228;
+  --motion: cubic-bezier(.16,1,.3,1);
+  --photo-gold: #bd9e72;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #121211;
+  --surface-alt: #1b1b19;
+  --foreground: #f3f1ea;
+  --secondary: #b6b1a6;
+  --separator: #393731;
+  --gold: #d3b88f;
+  --field-bg: #1b1b19;
+  --field-line: #5b574f;
+  --header-surface: #111110;
+  --cta-bg: #f3f1ea;
+  --cta-text: #111110;
+  --cta-hover: #d3b88f;
+  --racepoint-red: #dc8c7c;
+  --form-success: #c9e8bc;
+  --form-error: #ffb1a6;
+}
+
+body { background: var(--surface); color: var(--foreground); }
+::selection { color: #141412; background: #d3b88f; }
+.skip-link { background: var(--surface); color: var(--foreground); }
+.header, .dialog-header {
+  background: var(--header-surface);
+  color: var(--foreground);
+  border-color: var(--separator);
+}
+.header { gap: clamp(14px, 2.4vw, 36px); }
+.header-actions, .dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.5vw, 24px);
+  flex-shrink: 0;
+}
+.wordmark span, .contact-dot { color: var(--gold); }
+.contact-dot, .scroll-progress { background: var(--gold); }
+.main-nav { color: var(--secondary); gap: clamp(18px, 2.7vw, 45px); }
+.main-nav a:hover, .main-nav a.active { color: var(--foreground); }
+.header-contact { white-space: nowrap; }
+.header-contact:hover { color: var(--gold); }
+.header-contact:hover .contact-dot { animation: contact-pulse .7s var(--motion); }
+@keyframes contact-pulse { 50% { transform: scale(1.7); opacity: .5; } }
+
+.section-head .eyebrow, .section-side,
+.project-caption div > span, .project-count,
+.racepoint-copy .eyebrow, .racepoint-copy p:not(.eyebrow),
+.service-desc, .service-symbol { color: var(--secondary); }
+.project-caption, .services, .service-list, .service-list button { border-color: var(--separator); }
+.racepoint h2 span { color: var(--racepoint-red); }
+.about, .contact, .footer { background: var(--surface-alt); color: var(--foreground); }
+.about-content .eyebrow, .contact .eyebrow { color: var(--gold); }
+.about h2 em, .contact h2 em, .about-motto { color: var(--gold); }
+.about-motto { border-color: var(--gold); }
+.about-content p:not(.eyebrow):not(.about-lead),
+.contact-intro > p:not(.eyebrow), .form-note, .footer p, .back-top { color: var(--secondary); }
+.contact-email:hover, .text-link:hover { color: var(--gold); }
+.footer { border-color: var(--separator); }
+.back-top:hover { color: var(--foreground); }
+.contact-form label { color: var(--foreground); }
+.contact-form input, .contact-form select, .contact-form textarea {
+  color: var(--foreground); border-color: var(--field-line); background: var(--field-bg);
+  transition: background-color .25s, color .25s, border-color .25s, box-shadow .25s;
+}
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+  outline: 0; border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold);
+}
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--secondary); }
+.contact-form option { background: var(--field-bg); color: var(--foreground); }
+.select-wrap::after { border-color: var(--foreground); }
+#form-status { color: var(--form-success); }
+#form-status.error { color: var(--form-error); }
+.button-outline {
+  color: var(--foreground);
+  border-color: var(--foreground);
+}
+.button-outline:hover {
+  background: var(--cta-bg); color: var(--cta-text);
+}
+.contact .button-light { background: var(--cta-bg); color: var(--cta-text); border-color: var(--cta-bg); }
+.contact .button-light:hover { background: var(--cta-hover); border-color: var(--cta-hover); color: var(--cta-text); }
+:root[data-theme="light"] .contact .button-light:hover { color: #fff; }
+.service-list button:hover { background: var(--surface-alt); }
+.service-list button:hover .service-symbol { color: var(--gold); }
+
+/* A képes főblokkok mindkét témában filmszerűek, a fotókat nem színezzük át. */
+.hero, .manifesto, .motorsport-feature { color-scheme: dark; }
+.hero .button-light, .motorsport-feature .button-light { color: #111110; background: #f6f5f1; border-color: #f6f5f1; }
+.hero .button-light:hover, .motorsport-feature .button-light:hover { background: var(--photo-gold); border-color: var(--photo-gold); }
+
+/* 2. Témaváltó: egy mozdulat, két valódi téma. */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 7px; height: 44px; min-width: 44px; padding: 0 11px;
+  border: 1px solid var(--separator); color: var(--foreground);
+  font-size: .79rem; white-space: nowrap; font-weight: 700;
+  transition: border-color .3s, color .3s, background-color .3s, transform .2s var(--motion);
+}
+.theme-symbol { width: 21px; height: 24px; display: inline-grid; place-items: center; flex-shrink: 0; }
+.theme-symbol > span {
+  grid-area: 1 / 1; font-family: Arial, sans-serif; font-size: 24px; line-height: 1;
+  transition: transform .48s var(--motion), opacity .25s;
+}
+.theme-sun { color: var(--gold); }
+.theme-moon { color: var(--gold); }
+[data-theme="dark"] .theme-moon, [data-theme="light"] .theme-sun { opacity: 0; transform: scale(.3) rotate(-75deg); }
+[data-theme="dark"] .theme-sun, [data-theme="light"] .theme-moon { opacity: 1; transform: scale(1) rotate(0deg); }
+.theme-toggle:hover { border-color: var(--gold); color: var(--gold); }
+.theme-ready body, .theme-ready .header, .theme-ready .dialog-header,
+.theme-ready .about, .theme-ready .contact, .theme-ready .footer,
+.theme-ready .gallery-dialog, .theme-ready .main-nav, .theme-ready .service-list button {
+  transition: background-color .42s var(--motion), color .32s, border-color .32s;
+}
+
+/* 3. Mozgó gombok: fénycsík, finom emelkedés és érintési visszajelzés. */
+.button {
+  position: relative; isolation: isolate; overflow: hidden;
+  transition: background-color .28s, border-color .28s, color .28s, transform .32s var(--motion), box-shadow .32s var(--motion);
+}
+.button::after {
+  content: ""; pointer-events: none; position: absolute; inset: -20% -65%;
+  background: linear-gradient(110deg, transparent 38%, #ffffff29 46%, #ffffff55 49%, #ffffff0f 54%, transparent 62%);
+  transform: translateX(-58%); transition: transform .75s var(--motion);
+}
+.button:active::after { transform: translateX(58%); }
+.button:active, .theme-toggle:active, .menu-toggle:active,
+.gallery-filters button:active, .lightbox-controls button:active:not(:disabled) {
+  transform: scale(.96);
+}
+.text-link, .back-top, .header-contact { transition: color .25s, transform .25s var(--motion); }
+.hero-tabs button { position: relative; transition: color .25s, transform .3s var(--motion); border-top-width: 1px !important; }
+.hero-tabs button::before {
+  content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px;
+  background: var(--photo-gold); transform-origin: left center; transform: scaleX(0);
+  transition: transform .46s var(--motion);
+}
+.hero-tabs button[aria-pressed="true"]::before { transform: scaleX(1); }
+.hero-tabs button:active { transform: translateY(3px); }
+.service-list button { position: relative; }
+.service-list button::before {
+  content: ""; height: 1px; background: var(--gold); position: absolute; bottom: -1px; left: 0; right: 0;
+  transform: scaleX(0); transform-origin: left; transition: transform .5s var(--motion);
+}
+.service-list button:active::before { transform: scaleX(1); }
+.service-list button:active .service-symbol { transform: rotate(90deg) scale(.93); color: var(--gold); }
+.project-tile:active .project-photo img, .gallery-thumb:active img { transform: scale(.977); }
+.project-tile:active .tile-action { transform: scale(.94); }
+.project-caption h3 { transition: color .28s, transform .4s var(--motion); }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { transform: translateY(-3px); box-shadow: 0 7px 20px #00000014; }
+  .button:hover::after { transform: translateX(58%); }
+  .button:active { transform: scale(.97); }
+  .main-nav a { position: relative; }
+  .main-nav a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 1px;
+    background: var(--gold); transform: scaleX(0); transform-origin: right;
+    transition: transform .35s var(--motion);
+  }
+  .main-nav a:hover::after, .main-nav a.active::after { transform: scaleX(1); transform-origin: left; }
+  .text-link:hover, .back-top:hover { transform: translateX(3px); }
+  .service-list button:hover::before { transform: scaleX(1); }
+  .project-tile:hover .project-caption h3 { color: var(--gold); transform: translateX(3px); }
+  .close-gallery:hover span { transform: rotate(90deg); }
+}
+@media (hover: none) {
+  .project-tile:hover img, .gallery-thumb:hover img,
+  .motorsport-feature:hover > img, .racepoint-image:hover img { transform: none; }
+  .project-tile:active .project-photo img, .gallery-thumb:active img { transform: scale(.98); }
+  .service-list button:hover { padding-inline: 0; background: transparent; }
+  .service-list button:active { background: var(--surface-alt); }
+}
+
+/* 4. Fényképek, címek és galéria: könnyű, nem folyamatos animáció. */
+.hero-image { transform: scale(1.035); transition: opacity .65s var(--motion), transform .85s var(--motion); }
+.hero-image.active { transform: scale(1); }
+.js .hero-center { animation: none; }
+.js .hero-center h1 { animation: rise-in .85s var(--motion) both; }
+.js .hero-center p { animation: rise-in .8s .12s var(--motion) both; }
+.js .hero-center > .button { animation: rise-in .75s .2s var(--motion) backwards; }
+.js .hero-topline, .js .hero-bottom { animation: fade-in .85s .1s both; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(21px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.js .reveal { transition: opacity .7s var(--motion), transform .75s var(--motion); }
+.js .project-tile.reveal .project-photo img { transform: scale(1.045); transition: transform .9s var(--motion), filter .5s; }
+.js .project-tile.visible .project-photo img { transform: scale(1); }
+.js .project-tile.visible:active .project-photo img { transform: scale(.978); }
+@media (hover: hover) and (pointer: fine) {
+  .js .project-tile.visible:hover .project-photo img { transform: scale(1.045); }
+}
+.js .project-tile.reveal .project-caption { transform: translateY(9px); transition: transform .65s .08s var(--motion); }
+.js .project-tile.visible .project-caption, .js .project-tile:focus-within .project-caption { transform: none; }
+.gallery-dialog { background: var(--surface); color: var(--foreground); }
+.gallery-dialog::backdrop { background: #080808bb; }
+#archive-count, .lightbox-toolbar, #lightbox-caption { color: var(--secondary); }
+.gallery-filters button, .lightbox-controls button { border-color: var(--field-line); transition: color .25s, background-color .25s, border-color .25s, transform .25s var(--motion); }
+.gallery-filters button[aria-pressed="true"], .gallery-filters button:hover,
+.lightbox-controls button:hover:not(:disabled) { background: var(--cta-bg); color: var(--cta-text); border-color: var(--cta-bg); }
+#back-gallery { border-color: var(--secondary); }
+.close-gallery span { transition: transform .35s var(--motion); }
+.gallery-thumb { background: var(--surface-alt); }
+.gallery-dialog[open] .dialog-shell { animation: gallery-open .42s var(--motion) both; }
+.gallery-thumb[style*="--photo-delay"] { animation: rise-in .47s var(--photo-delay,0ms) var(--motion) both; }
+@keyframes gallery-open { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* 5. Mobil: valóban lenyíló menü, lépcsőzetes linkanimáció, ujjbarát vezérlés. */
+.menu-scrim { display: none; }
+@media (max-width: 760px) {
+  .header { gap: 10px; }
+  .header-actions, .dialog-actions { margin-left: auto; gap: 8px; }
+  .header .wordmark { font-size: 1.25rem; }
+  .theme-toggle { width: 44px; padding: 0; }
+  .theme-text { display: none; }
+  .header-contact { margin: 0; }
+  .menu-toggle {
+    color: var(--foreground); border-color: var(--separator); white-space: nowrap;
+    transition: transform .22s var(--motion), border-color .25s, color .25s;
+  }
+  .menu-toggle[aria-expanded="true"] { border-color: var(--gold); color: var(--gold); }
+  .header > .wordmark, .header-actions { position: relative; z-index: 3; }
+  .main-nav, .main-nav.open, .theme-ready .main-nav {
+    z-index: 4; display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--header-surface); border-color: var(--separator);
+    border-bottom-color: var(--gold); padding-top: 8px;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translateY(-14px);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path .48s var(--motion), transform .48s var(--motion), opacity .3s,
+                visibility 0s .48s, background-color .3s;
+  }
+  .header.menu-open .main-nav {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: none; clip-path: inset(0 0 0 0); transition-delay: 0s;
+  }
+  .main-nav a, .main-nav .mobile-contact {
+    color: var(--foreground); border-color: var(--separator);
+    padding-block: 20px; opacity: 0; transform: translateY(-12px);
+    transition: opacity .28s var(--motion), transform .42s var(--motion), color .25s;
+  }
+  .main-nav a:last-child { color: var(--gold); }
+  .main-nav a.active { color: var(--gold); }
+  .header.menu-open .main-nav a { opacity: 1; transform: none; }
+  .header.menu-open .main-nav a:nth-child(1) { transition-delay: .055s; }
+  .header.menu-open .main-nav a:nth-child(2) { transition-delay: .10s; }
+  .header.menu-open .main-nav a:nth-child(3) { transition-delay: .145s; }
+  .header.menu-open .main-nav a:nth-child(4) { transition-delay: .19s; }
+  .header.menu-open .main-nav a:nth-child(5) { transition-delay: .235s; }
+  .menu-scrim {
+    display: block; position: fixed; inset: var(--header-height) 0 0; z-index: 1;
+    background: #0008; opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .38s, visibility 0s .38s;
+  }
+  .header.menu-open .menu-scrim { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+  .scroll-progress { z-index: 5; }
+  .js .reveal { opacity: 1; transform: translateY(10px); }
+  .js .reveal.visible { transform: none; }
+  /* Világos mobil nyitóoldal: a fotó marad kontrasztos, a szöveg
+     elegáns, törtfehér szerkesztőségi papírra kerül. */
+  [data-theme="light"] .hero {
+    color-scheme: light; background: var(--surface); color: var(--foreground);
+  }
+  [data-theme="light"] .hero-topline { border-color: var(--separator); }
+  [data-theme="light"] .hero-kicker { color: var(--secondary); }
+  [data-theme="light"] .hero-vignette { background: linear-gradient(0deg,#00000010,transparent 35%); }
+  [data-theme="light"] .hero-center { margin-top: 0; padding-top: 24px; }
+  [data-theme="light"] .hero h1 em { color: var(--gold); }
+  [data-theme="light"] .hero-center p { color: var(--secondary); }
+  [data-theme="light"] .hero .button-light { background: var(--cta-bg); color: var(--cta-text); border-color: var(--cta-bg); }
+  [data-theme="light"] .hero .button-light:hover { background: var(--cta-hover); color: #fff; border-color: var(--cta-hover); }
+  [data-theme="light"] .hero-tabs button { border-color: var(--separator); color: var(--secondary); }
+  [data-theme="light"] .hero-tabs button[aria-pressed="true"] { color: var(--gold); }
+  [data-theme="light"] .hero-tabs button::before { background: var(--gold); }
+  .theme-ready .hero { transition: background-color .42s var(--motion), color .32s; }
+  .gallery-dialog[open] .dialog-shell { animation-duration: .33s; }
+  .dialog-actions { gap: 8px; }
+  .close-gallery { gap: 7px; font-size: .86rem; }
+  .dialog-header .wordmark { font-size: 1.14rem; }
+}
+@media (min-width: 761px) and (max-width: 950px) {
+  .theme-toggle { width: 44px; padding: 0; }
+  .theme-text { display: none; }
+}
+@media (max-width: 485px) {
+  .header-contact { display: none; }
+  .header-actions { gap: 9px; }
+}
+@media (max-width: 360px) {
+  .header .wordmark { font-size: 1.18rem; }
+  .header-actions { gap: 7px; }
+  .menu-toggle { padding-inline: 9px; }
+  .dialog-header { gap: 7px; }
+  .dialog-header .wordmark { font-size: 1.08rem; }
+}
+/* A rendszer csökkentett mozgás beállítását minden animáció tiszteletben tartja. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
+  .js .reveal, .js .project-tile.reveal .project-caption, .js .project-tile.reveal .project-photo img { opacity: 1; transform: none; }
+}

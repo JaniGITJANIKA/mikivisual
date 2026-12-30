@@ -9,15 +9,28 @@ const photoByPath = new Map(PHOTOS.map(photo => [photo.src, photo]));
 // 1. Mobilmenü és görgetési jelzés
 const menuToggle = $("#menu-toggle");
 const mainNav = $("#main-nav");
+const desktopNav = window.matchMedia("(min-width: 761px)");
+const menuScrim = $(".menu-scrim");
 function toggleMenu(open) {
+  open = open && !desktopNav.matches;
   mainNav.classList.toggle("open", open);
+  mainNav.inert = !desktopNav.matches && !open;
+  $("#header").classList.toggle("menu-open", open);
   menuToggle.setAttribute("aria-expanded", String(open));
 }
+toggleMenu(false);
 menuToggle.addEventListener("click", () => toggleMenu(!mainNav.classList.contains("open")));
-$$("a", mainNav).forEach(link => link.addEventListener("click", () => toggleMenu(false)));
-window.matchMedia("(min-width: 761px)").addEventListener("change", event => {
-  if (event.matches) toggleMenu(false);
+menuScrim.addEventListener("click", () => toggleMenu(false));
+// A menü bezárul, ha a látogató az oldal más részére koppint.
+document.addEventListener("pointerdown", event => {
+  if (mainNav.classList.contains("open") &&
+      !mainNav.contains(event.target) && !menuToggle.contains(event.target) &&
+      !menuScrim.contains(event.target) && !event.target.closest("[data-theme-toggle]")) {
+    toggleMenu(false);
+  }
 });
+$$("a", mainNav).forEach(link => link.addEventListener("click", () => toggleMenu(false)));
+desktopNav.addEventListener("change", () => toggleMenu(false));
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && mainNav.classList.contains("open")) {
     toggleMenu(false);
@@ -59,7 +72,8 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
     });
   }, { rootMargin: "-20% 0px -55% 0px" });
   navLinks.forEach(link => {
-    const section = document.querySelector(link.hash);
+    if (!link.hash || link.pathname !== location.pathname) return;
+    const section = document.getElementById(link.hash.slice(1));
     if (section) sectionObserver.observe(section);
   });
 }
@@ -113,6 +127,29 @@ heroButtons.forEach((button, index) => {
   button.addEventListener("click", () => showHeroSlide(index));
 });
 
+// Telefonon a nyitókép vízszintes ujjmozdulattal is lapozható.
+// A függőleges görgetést és a kétujjas nagyítást nem akadályozzuk.
+const heroVisual = $(".hero-visual");
+let heroTouch = null;
+heroVisual.addEventListener("touchstart", event => {
+  if (event.touches.length !== 1) { heroTouch = null; return; }
+  const point = event.touches[0];
+  heroTouch = { x: point.clientX, y: point.clientY };
+}, { passive: true });
+heroVisual.addEventListener("touchend", event => {
+  if (!heroTouch) return;
+  const point = event.changedTouches[0];
+  const dx = point.clientX - heroTouch.x;
+  const dy = point.clientY - heroTouch.y;
+  heroTouch = null;
+  if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  const direction = dx < 0 ? 1 : -1;
+  const next = (activeSlide + direction + heroSlides.length) % heroSlides.length;
+  showHeroSlide(next);
+}, { passive: true });
+heroVisual.addEventListener("touchcancel", () => { heroTouch = null; }, { passive: true });
+
+
 // 4. Teljes portfólió és képnéző
 const categories = [
   { id:"all", name:"Összes fotó", title:"Portfólió." },
@@ -156,6 +193,18 @@ categories.forEach(category => {
   filters.append(button);
 });
 
+// Keskeny kijelzőn a kiválasztott szűrőt is látható helyre görgetjük.
+function revealActiveFilter() {
+  if (!window.matchMedia("(max-width: 760px)").matches || !gallery.open) return;
+  const active = $('[aria-pressed="true"]', filters);
+  if (!active) return;
+  const outer = filters.getBoundingClientRect();
+  const inner = active.getBoundingClientRect();
+  if (inner.left < outer.left + 12 || inner.right > outer.right - 12) {
+    filters.scrollLeft += (inner.left + inner.width / 2) - (outer.left + outer.width / 2);
+  }
+}
+
 function renderGallery(categoryId) {
   const category = categories.find(item => item.id === categoryId) || categories[0];
   currentCategory = category.id;
@@ -173,6 +222,8 @@ function renderGallery(categoryId) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "gallery-thumb";
+    // Az első képek rövid, egymást követő animációja.
+    if (index < 12) button.style.setProperty("--photo-delay", (index * 24) + "ms");
     button.setAttribute("aria-label", photo.alt + " — nagyítás");
     const image = document.createElement("img");
     image.src = photo.src;
@@ -195,6 +246,7 @@ function renderGallery(categoryId) {
   browser.hidden = false;
   lightbox.hidden = true;
   gallery.scrollTop = 0;
+  revealActiveFilter();
 }
 
 function openGallery(category, trigger) {
@@ -202,6 +254,7 @@ function openGallery(category, trigger) {
   toggleMenu(false);
   renderGallery(category);
   if (!gallery.open) gallery.showModal();
+  revealActiveFilter();
   document.body.classList.add("dialog-open");
   $("#close-gallery").focus();
 }
@@ -226,6 +279,11 @@ function showPhoto(index) {
   const image = $("#lightbox-image");
   image.src = photo.src;
   image.alt = photo.alt;
+  if (!reducedMotion.matches && image.animate) {
+    image.getAnimations().forEach(animation => animation.cancel());
+    image.animate([{ opacity: .55, transform: "scale(1.012)" }, { opacity: 1, transform: "scale(1)" }],
+      { duration: 300, easing: "cubic-bezier(.16,1,.3,1)" });
+  }
   $("#lightbox-counter").textContent = (index + 1) + " / " + visiblePhotos.length;
   $("#lightbox-caption").textContent = photo.alt;
   previousPhoto.disabled = index === 0;
@@ -268,14 +326,19 @@ gallery.addEventListener("keydown", event => {
 let touchStart = null;
 const lightboxWrap = $(".lightbox-image-wrap");
 lightboxWrap.addEventListener("touchstart", event => {
-  touchStart = event.changedTouches[0].clientX;
+  touchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
 }, { passive: true });
 lightboxWrap.addEventListener("touchend", event => {
   if (touchStart === null) return;
-  const difference = event.changedTouches[0].clientX - touchStart;
-  if (Math.abs(difference) > 65) showPhoto(currentPhoto + (difference < 0 ? 1 : -1));
+  const point = event.changedTouches[0];
+  const difference = point.clientX - touchStart.x;
+  const vertical = point.clientY - touchStart.y;
+  if (Math.abs(difference) > 65 && Math.abs(difference) > Math.abs(vertical) * 1.5) {
+    showPhoto(currentPhoto + (difference < 0 ? 1 : -1));
+  }
   touchStart = null;
 }, { passive: true });
+lightboxWrap.addEventListener("touchcancel", () => { touchStart = null; }, { passive: true });
 
 // 5. Ajánlatkérés: a kiválasztott szolgáltatás bekerül az űrlapba.
 const typeSelect = $("#service-type");
@@ -309,11 +372,19 @@ contactForm.addEventListener("submit", event => {
     "Fotózás: " + type, "", "Üzenet:", message
   ].join("\n");
   formStatus.classList.remove("error");
-  formStatus.textContent = "A levél előkészítve. Küldd el a megnyíló levelezőprogramból.";
-  window.location.href = "mailto:mmikivisual@gmail.com?subject=" +
-    encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  // Közvetlenül a Gmail új üzenet nézetét nyitjuk meg, nem a rendszer levelezőjét.
+  const gmailUrl = new URL("https://mail.google.com/mail/");
+  gmailUrl.search = new URLSearchParams({
+    view: "cm", fs: "1", to: "mmikivisual@gmail.com", su: subject, body
+  }).toString();
+  const fallback = document.createElement("a");
+  fallback.href = gmailUrl.href;
+  fallback.target = "_blank";
+  fallback.rel = "noopener noreferrer";
+  fallback.textContent = "Gmail megnyitása";
+  formStatus.replaceChildren("A levél előkészítve. Ha a Gmail nem nyílt meg, kattints ide: ", fallback);
+  window.open(gmailUrl.href, "_blank", "noopener,noreferrer");
 });
-
 // innenttol az f12 tiltas és a devtools képek mentése ellen
 // 1. Jobb klikk és kép húzásának (drag & drop) letiltása
 document.addEventListener('contextmenu', function (e) {
@@ -377,7 +448,7 @@ setInterval(function () {
             'position: fixed',
             'inset: 0',
             'z-index: 2147483647',
-            'background: #ffffff',
+            'background: #111111',
             'display: none',
             'overflow: hidden',
             'pointer-events: none',
@@ -389,7 +460,7 @@ setInterval(function () {
         label.textContent = WATERMARK_TEXT;
         label.style.cssText = [
             'position: absolute',
-            'color: #111111',
+            'color: #ffffff',
             'font-family: system-ui, -apple-system, sans-serif',
             'font-weight: 800',
             'line-height: 1',

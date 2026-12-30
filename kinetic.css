@@ -1,0 +1,15 @@
+/* A fejléc logójának betűi külön mozognak. A fizika a kinetic.js-ben állítható. */
+.header .kinetic-wordmark {
+  display: inline-flex; align-items: center; flex: none;
+  padding-block: 12px; position: relative; cursor: pointer;
+  user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; touch-action: pan-y pinch-zoom;
+}
+.header .kinetic-wordmark span { padding: 0; color: inherit; }
+.kinetic-letters { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.kinetic-cell { display: inline-block; flex: none; }
+.kinetic-glyph { display: block; position: relative; transform-origin: 50% 80%; pointer-events: none; }
+.header .kinetic-wordmark .kinetic-dot { color: var(--gold); padding-inline: .04em; }
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-glyph { transform: none !important; }
+}

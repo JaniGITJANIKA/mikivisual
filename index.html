@@ -6,33 +6,48 @@
   <meta name="theme-color" content="#111110">
   <meta name="description" content="MIKI VISUAL — Miki fotósportfóliója. Autó, motorsport, fashion, portré, koncert és termékfotózás Budapesten.">
   <title>MIKI VISUAL — A pillanat másik oldala.</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon.ico" type="image/svg+xml">
   <link rel="preload" href="fonts/inter-bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/cormorant-italic.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="images/autok/porsche-alkonyat.jpg" as="image">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="kinetic.css">
+  <link rel="stylesheet" href="szerkesztes.css">
   <script src="photos.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="kinetic.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#munkak">Ugrás a tartalomra</a>
 
   <!-- Fejléc -->
   <header class="header" id="header">
-    <a class="wordmark" href="#top" aria-label="MIKI VISUAL — főoldal">MIKI<span>.</span>VISUAL</a>
+    <a class="wordmark kinetic-wordmark" href="#top" aria-label="MIKI VISUAL — főoldal"><span class="kinetic-letters" aria-hidden="true"><span class="kinetic-cell"><span class="kinetic-glyph">M</span></span><span class="kinetic-cell"><span class="kinetic-glyph">I</span></span><span class="kinetic-cell"><span class="kinetic-glyph">K</span></span><span class="kinetic-cell"><span class="kinetic-glyph">I</span></span><span class="kinetic-cell kinetic-dot"><span class="kinetic-glyph">.</span></span><span class="kinetic-cell"><span class="kinetic-glyph">V</span></span><span class="kinetic-cell"><span class="kinetic-glyph">I</span></span><span class="kinetic-cell"><span class="kinetic-glyph">S</span></span><span class="kinetic-cell"><span class="kinetic-glyph">U</span></span><span class="kinetic-cell"><span class="kinetic-glyph">A</span></span><span class="kinetic-cell"><span class="kinetic-glyph">L</span></span></span></a>
     <nav id="main-nav" class="main-nav" aria-label="Fő navigáció">
       <a href="#munkak">Munkák</a>
       <a href="#rolam">Rólam</a>
       <a href="#szolgaltatasok">Szolgáltatások</a>
+      <a class="szerkesztes-nav" href="szerkesztes.html">Szerkesztés</a>
       <a class="mobile-contact" href="#kapcsolat">Kapcsolat</a>
     </nav>
-    <a class="header-contact" href="#kapcsolat">Kapcsolat<span class="contact-dot"></span></a>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menü <span aria-hidden="true"></span></button>
+    <div class="header-actions">
+        <a class="header-contact" href="#kapcsolat">Kapcsolat<span class="contact-dot"></span></a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Váltás világos módra" title="Váltás világos módra">
+          <span class="theme-symbol" aria-hidden="true"><span class="theme-sun">☀</span><span class="theme-moon">☾</span></span>
+          <span class="theme-text">Világos</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menü <span aria-hidden="true"></span></button>
+    </div>
+    <div class="menu-scrim" aria-hidden="true"></div>
     <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main>
-    <!-- Képpel vezetett, manuálisan lapozható nyitóoldal -->
+    <!-- Képpel vezetett, automatikusan és manuálisan lapozható nyitóoldal -->
     <section class="hero" id="top" aria-label="MIKI VISUAL nyitókép">
       <div class="hero-visual">
         <img id="hero-image-current" class="hero-image active" src="images/autok/porsche-alkonyat.jpg" alt="Szürke Porsche 911 alkonyati fényben" width="2172" height="1448" fetchpriority="high">
@@ -45,9 +60,12 @@
           <span class="hero-kicker hero-location">Budapest, Hungary</span>
         </div>
         <div class="hero-center">
-          <h1>A pillanat<br><em>másik oldala.</em></h1>
+          <h1><span class="hero-title-line">A pillanat</span><em class="hero-title-line">másik oldala.</em></h1>
           <p>Én azért vagyok fotós, mert meglátom, amit te nem veszel észre.</p>
-          <a class="button button-light" href="#munkak">Portfólió megnyitása</a>
+          <div class="hero-cta-group">
+            <a class="button button-light" href="#munkak">Portfólió megnyitása</a>
+            <a class="szerkesztes-entry" href="szerkesztes.html"><span class="szerkesztes-entry-mark" aria-hidden="true">◐</span><span><strong>Szerkesztés</strong><small>Előtte / utána</small></span><span class="szerkesztes-entry-arrow" aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div class="hero-bottom">
           <div class="hero-tabs" role="group" aria-label="Nyitóképek váltása">
@@ -56,7 +74,7 @@
             <button type="button" data-hero="2" aria-pressed="false">Koncert</button>
             <button type="button" data-hero="3" aria-pressed="false">Termékek</button>
           </div>
-          <div class="hero-photo-caption" aria-live="polite">
+          <div class="hero-photo-caption">
             <span class="line-mini"></span><span id="hero-caption">Automotive photography</span>
           </div>
         </div>
@@ -79,7 +97,7 @@
       <div class="project-grid">
         <button type="button" class="project-tile project-auto reveal" data-gallery="auto">
           <div class="project-photo">
-            <img src="images/autok/porsche-dunapart.jpg" alt="Porsche és elegáns nő a budapesti Duna-parton" width="1107" height="842" loading="lazy">
+            <img src="images/autok/08-bmw-kormany-piros-m2-gombbal-karbon.jpg" alt="BMW M kormány piros M2 gombbal és karbon részlettel" width="1993" height="1577" loading="lazy">
             <span class="tile-action">Galéria</span>
           </div>
           <div class="project-caption">
@@ -158,7 +176,7 @@
         <a class="button button-outline" href="https://www.instagram.com/racepoint_official/" target="_blank" rel="noopener noreferrer">RacePoint megtekintése</a>
       </div>
       <div class="racepoint-image">
-        <img src="images/autok/11-piros-toyota-gt86-lila-rozsaszin-fus.jpg" alt="Toyota GT86 színes füstben" loading="lazy">
+        <img src="images/egyeb/racepoint-instagram.jpg" alt="A racepoint_official Instagram-profilja" loading="lazy">
       </div>
     </section>
 
@@ -182,7 +200,7 @@
     <section class="manifesto" aria-label="MIKI VISUAL idézet">
       <img src="images/fashion/12-lany-fekete-ruhaban-szurke-porsche-m.jpg" alt="Elegáns nő egy Porsche mellett, felülről komponálva" loading="lazy">
       <div class="manifesto-shade"></div>
-      <blockquote class="reveal">„Legyetek jobbak,<br><em>ha tudtok.”</em></blockquote>
+      <blockquote class="reveal"><span>„Legyetek jobbak,</span><em>ha tudtok.”</em></blockquote>
     </section>
 
     <!-- Kapcsolatfelvétel -->
@@ -192,7 +210,7 @@
           <p class="eyebrow">Kapcsolat</p>
           <h2>Dolgozzunk<br><em>együtt.</em></h2>
           <p>Mesélj a projektedről. Beszéljük meg, hogyan tudjuk a lehető legjobban megmutatni.</p>
-          <a class="contact-email" href="mailto:mmikivisual@gmail.com">mmikivisual@gmail.com</a>
+          <a class="contact-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mmikivisual%40gmail.com" target="_blank" rel="noopener noreferrer">mmikivisual@gmail.com</a>
           <a class="text-link" href="https://www.instagram.com/m_miki_visual/" target="_blank" rel="noopener noreferrer">@m_miki_visual</a>
           <p class="contact-location">Budapest, Magyarország</p>
         </div>
@@ -217,7 +235,7 @@
           <label for="message">Mesélj a projektedről</label>
           <textarea id="message" name="message" rows="4" maxlength="1000" placeholder="Mikor, hol, milyen elképzeléssel?"></textarea>
           <button type="submit" class="button button-light submit">Ajánlatkérés előkészítése</button>
-          <p class="form-note">A gomb megnyit egy e-mail-tervezetet a saját leveleződben. Az üzenetet te küldöd el.</p>
+          <p class="form-note">A gomb a Gmailben nyit meg egy kitöltött e-mail-tervezetet. Az üzenetet te küldöd el.</p>
           <p id="form-status" role="status" hidden></p>
         </form>
       </div>
@@ -226,19 +244,25 @@
 
   <footer class="footer">
     <a class="wordmark" href="#top">MIKI<span>.</span>VISUAL</a>
-    <p>© 2026 MIKI VISUAL · Budapest</p>
+    <div class="footer-info">
+      <p>© 2026 MIKI VISUAL · Budapest</p>
+      <p class="image-rights">Az oldalon található képek felhasználása, másolása és terjesztése előzetes engedély nélkül tilos.</p>
+    </div>
     <a href="#top" class="back-top">Vissza az elejére</a>
   </footer>
-  <div class="nolicens">
-    <p>A képek felhasználása szigorúan tilos!</p>
-  </div>
-  
+
   <!-- Teljes képarchívum és nagyítható, billentyűzettel is vezérelhető képnéző -->
   <dialog id="gallery-dialog" class="gallery-dialog" aria-label="MIKI VISUAL képarchívum">
     <div class="dialog-shell">
       <header class="dialog-header">
         <span class="wordmark">MIKI<span>.</span>VISUAL</span>
-        <button type="button" id="close-gallery" class="close-gallery">Bezárás <span aria-hidden="true">×</span></button>
+        <div class="dialog-actions">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Váltás világos módra" title="Váltás világos módra">
+          <span class="theme-symbol" aria-hidden="true"><span class="theme-sun">☀</span><span class="theme-moon">☾</span></span>
+          <span class="theme-text">Világos</span>
+        </button>
+          <button type="button" id="close-gallery" class="close-gallery">Bezárás <span aria-hidden="true">×</span></button>
+        </div>
       </header>
       <section id="gallery-browser" class="gallery-browser">
         <div class="archive-heading">

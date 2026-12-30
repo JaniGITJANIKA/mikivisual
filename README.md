@@ -76,7 +76,9 @@ megfelelő sorát is hozzá kell adni. Az EGYEB lista nem része a portfólióga
   A listában szereplő képnek a photos.js-ben is szerepelnie kell. Első kép cseréjekor
   az első heroSlides elem src értékét is módosítsd.
 - Arculat: style.css, a :root részben található színváltozók. A reszponzív dizájn
-  és a képfedések lejjebb, külön kommentelt részekben vannak.
+  és a képfedések lejjebb, külön kommentelt részekben vannak. A telefonos nézet
+  saját, részletes blokkja a "Telefon: önálló, képközpontú" komment alatt található;
+  az ottani módosítások nem változtatják meg az asztali elrendezést.
 
 ## 5. Közzététel és ajánlatkérés
 
@@ -85,7 +87,50 @@ frissítik automatikusan a jelenlegi online oldalt; a módosított fájlokat az 
 használt tárhelyre külön fel kell tölteni. A weboldal helyben is működik.
 
 A kapcsolatfelvételi űrlap nem tárol adatokat és nem küld e-mailt szerverről;
-a látogató saját levelezőprogramjában készít e-mail-tervezetet.
+a Gmail webes felületén készít elő egy kitöltött e-mail-tervezetet. A küldést a látogató hagyja jóvá.
 
 A portfólióban a képek nagyított nézetben eredeti arányban jelennek meg. A kiemelt
 borítóképek a CSS segítségével a dizájnhoz igazodnak; az eredeti fotófájlok nem változnak.
+
+## Megjelenés és animációk
+
+- `experience.css`: a világos és sötét színpaletta, a mobilmenü,
+  a gombok, képek és galéria animációi. A fájl tetején található
+  színváltozókkal könnyű az arculatot módosítani.
+- `theme.js`: egygombos témaváltás; a választást a böngésző megjegyzi.
+  Első megnyitáskor sötét a téma. A nagyméretű képes főblokkok megőrzik filmszerű megjelenésüket,
+  de telefonon a világos nyitóoldal szöveges része is világosra vált.
+- A rendszer „csökkentett mozgás” beállítása esetén az animációk szinte teljesen kikapcsolnak.
+- A csomagolt VS Code-projektben a `` mappa tartalma közvetlenül
+  a projekt gyökerében található; a fájlnevek és az `images/` mappák azonosak.
+
+## Motion élmény
+
+- `motion.css`: a hullámzó cím- és galériabelépések, ruganyos menü és gombok,
+  finom egérkövető perspektíva, valamint a kisebb autós borító.
+- `motion.js`: automatikus nyitókép-váltás. A `SLIDE_DURATION` értéke ezredmásodpercben
+  adja meg a váltás idejét (5500 = 5,5 másodperc). A négy nyitókép listáját a
+  `script.js` fájlban, a `heroSlides` résznél lehet szerkeszteni.
+- A meglévő kategóriagombok és a mobilos ujjmozdulat a kézi lapozást is biztosítják.
+  Az automatikus váltás újraindul a kézi választás után; inaktív lapon és
+  a rendszer csökkentett mozgás beállítása esetén nem fut.
+
+## Élő MIKI VISUAL felirat
+
+A fejléc bal oldalán található MIKI.VISUAL logó betűi külön-külön rugóként
+mozognak az egér és a mobilos érintés hatására. A húzás nem navigál el,
+a normál kattintás a főoldalra visz. A kinetic.css a megjelenés, a kinetic.js
+a rugóerő és a csillapítás beállításait tartalmazza.
+
+## SZERKESZTÉS – fotók utómunkája
+
+A külön szerkesztes.html oldal a menüből és a főoldal nyitóképéről nyitható meg.
+Az images/szerkesztes/ mappában kilenc eredeti és szerkesztett fotópár található.
+A szerkesztes-kepek.js listájában lehet új párt megadni: cím, kategória, két
+fájlnév, a szerkesztett kép szélesség/magasság aránya, rövid leírás.
+A crop beállítások csak a csúszka nézetének illesztésére szolgálnak,
+a teljes képek az Egymás mellett módban láthatók. A szerkesztes.js kezeli
+a működést, a szerkesztes.css az oldal és a főoldali hivatkozás megjelenését.
+
+A Hold eredeti és szerkesztett képe (moon-before.webp és moon-after.webp) a
+kilencedik képpárt alkotja.
